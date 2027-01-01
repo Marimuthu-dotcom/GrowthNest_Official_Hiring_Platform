@@ -1,0 +1,6 @@
+{
+  "name": "GrowthNest Careers",
+  "description": "Official company hiring portal for GrowthNest — Phase 1 frontend design and full-stack technical foundation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

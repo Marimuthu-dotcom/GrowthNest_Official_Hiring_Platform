@@ -1,0 +1,58 @@
+@theme {
+  /* Brand Colors */
+  --color-brand-kelly: #1E9E05;
+  --color-brand-forest: #115D02;
+  --color-brand-forest-hover: #0D4801;
+  --color-brand-saffron: #F5C742;
+  --color-brand-ochre: #C67E0D;
+  --color-brand-ochre-dark: #945D07;
+
+  /* Neutrals (strictly subtle green-tinted light palette) */
+  --color-canvas: #FFFFFF;
+  --color-surface: #F6FAF5;
+  --color-surface-elevated: #FFFFFF;
+  --color-surface-muted: #ECF3EA;
+  --color-border-hairline: #DCE6DA;
+  --color-border-strong: #C5D4C2;
+
+  /* Ink Hierarchy */
+  --color-ink: #111A10;
+  --color-ink-secondary: #394837;
+  --color-ink-muted: #5A6B57;
+
+  /* Semantic Status Colors (always paired with text/icon) */
+  --color-status-success: #115D02;
+  --color-status-success-bg: #EAF5E7;
+  --color-status-warning: #8F5B08;
+  --color-status-warning-bg: #FDF5DE;
+  --color-status-danger: #9B1C1C;
+  --color-status-danger-bg: #FDECEC;
+  --color-status-info: #1E4E68;
+  --color-status-info-bg: #EBF4F8;
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Radius Scale */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+}
+
+:root {
+  --gn-kelly: #1E9E05;
+  --gn-forest: #115D02;
+  --gn-saffron: #F5C742;
+  --gn-ochre: #C67E0D;
+  --gn-white: #FFFFFF;
+  --gn-surface: #F6FAF5;
+  --gn-surface-muted: #ECF3EA;
+  --gn-border: #DCE6DA;
+  --gn-ink: #111A10;
+  --gn-ink-secondary: #394837;
+  --gn-ink-muted: #5A6B57;
+  --gn-transition: cubic-bezier(0.16, 1, 0.3, 1);
+}

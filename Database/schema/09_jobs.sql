@@ -1,0 +1,30 @@
+USE growthnest_hiring;
+
+CREATE TABLE IF NOT EXISTS jobs (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  department_id INT NOT NULL,
+  created_by INT NULL,
+  title VARCHAR(180) NOT NULL,
+  slug VARCHAR(200) NOT NULL,
+  location VARCHAR(140) NOT NULL,
+  work_mode VARCHAR(40) NOT NULL DEFAULT 'Hybrid',
+  employment_type VARCHAR(60) NOT NULL DEFAULT 'Full-Time',
+  experience_level VARCHAR(60) NOT NULL,
+  experience_range VARCHAR(80) NULL,
+  summary TEXT NOT NULL,
+  overview TEXT NOT NULL,
+  responsibilities_json JSON NULL,
+  required_qualifications_json JSON NULL,
+  preferred_qualifications_json JSON NULL,
+  status VARCHAR(30) NOT NULL DEFAULT 'draft',
+  featured TINYINT(1) NOT NULL DEFAULT 0,
+  posted_date DATE NULL,
+  deadline DATE NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT uq_jobs_slug UNIQUE (slug),
+  CONSTRAINT fk_jobs_department FOREIGN KEY (department_id) REFERENCES departments(id),
+  CONSTRAINT fk_jobs_created_by FOREIGN KEY (created_by) REFERENCES users(id),
+  INDEX idx_jobs_department_id (department_id),
+  INDEX idx_jobs_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

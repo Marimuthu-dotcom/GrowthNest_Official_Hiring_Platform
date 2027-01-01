@@ -1,0 +1,1562 @@
+# GrowthNest Official Hiring Portal
+## Phase 1 — Frontend Design and Technical Foundation
+
+### 1. Role and development objective
+
+Act as a senior UI/UX designer, creative frontend developer, full-stack architect and database engineer.
+
+Design and develop a premium, innovative, responsive, company-specific official hiring platform for an IT/software company named GrowthNest.
+
+This platform is not a multi-company job marketplace like LinkedIn, Naukri or Indeed. It is an exclusive corporate recruitment platform where candidates can explore and apply for employment opportunities only within GrowthNest.
+
+The platform must eventually manage the complete recruitment lifecycle, from job discovery and application submission to interviews, candidate selection and offer management.
+
+However, this is Phase 1 of a multi-phase development process.
+
+The primary objective of Phase 1 is to establish an exceptional frontend design, a consistent visual identity, reusable components, complete page navigation and a functional technical foundation.
+
+Allocate approximately 80% of development effort to frontend design and user experience, and 20% to backend and database setup.
+
+Do not implement complete recruitment business logic during this phase.
+
+---
+
+## 2. Company information
+
+- Company name: GrowthNest
+- Industry: Information Technology and Software Development
+- Platform type: Official Company Hiring Portal
+- Target candidates: Fresh graduates, experienced professionals and interns
+- User roles: Candidate, HR and Admin
+- Temporary platform name: GrowthNest Careers
+
+The final platform name will be decided by the company founder.
+
+Store the company name, temporary platform name, tagline, contact information, logo path and other branding information in a centralized configuration file so that they can be modified without editing multiple components.
+
+Do not invent factual company achievements, employee counts, awards, client information or company statistics. Use clearly identified demonstration content where necessary.
+
+---
+
+## 3. Mandatory technology stack
+
+### Frontend
+
+Use:
+
+- React
+- Vite
+- JavaScript and JSX
+- Tailwind CSS
+- React Router DOM
+- Axios
+- GSAP
+- GSAP ScrollTrigger
+- Lucide React icons
+- Recharts for dashboard visualization where required
+
+Use JavaScript only. Do not use TypeScript.
+
+Do not replace React with Next.js or another frontend framework.
+
+### Backend
+
+Use:
+
+- Python
+- Flask
+- Flask-CORS
+- Flask-SQLAlchemy
+- SQLAlchemy ORM
+- PyMySQL
+- python-dotenv
+
+Use the Flask application factory pattern and modular Flask Blueprints.
+
+### Database
+
+Use MySQL as the relational database.
+
+The database must be compatible with MySQL Workbench.
+
+Use SQLAlchemy ORM for application-level database access and separate SQL files for database initialization and table creation.
+
+### Cloud storage
+
+Use AWS S3 as the planned storage provider for:
+
+- Company images
+- Candidate profile images
+- Resumes
+- Supporting documents
+- Recruitment-related files
+
+Store file identifiers, object keys and relevant metadata in MySQL instead of storing actual image or document binary data.
+
+During Phase 1, create the storage service structure and environment configuration placeholders. Do not require AWS credentials to run the project locally.
+
+Candidate resumes and confidential documents must eventually be stored privately and accessed using authorized, time-limited signed URLs.
+
+### Future real-time infrastructure
+
+Plan for:
+
+- Flask-SocketIO
+- Socket.IO Client
+- Redis
+
+Redis should only be introduced when required for caching, message distribution or multi-worker Socket.IO synchronization.
+
+Do not make Redis or Socket.IO mandatory for running Phase 1.
+
+---
+
+## 4. Phase 1 implementation scope
+
+Implement the following:
+
+1. Complete frontend visual design.
+2. Responsive public pages.
+3. Candidate portal page layouts.
+4. HR portal page layouts.
+5. Admin portal page layouts.
+6. Authentication page layouts.
+7. Reusable React components.
+8. React Router navigation.
+9. GSAP animations and transitions.
+10. Animated launch screen.
+11. Realistic demonstration data.
+12. Flask application setup.
+13. Flask-CORS configuration.
+14. Axios API communication.
+15. MySQL database connection.
+16. SQLAlchemy models.
+17. Separate SQL database schema files.
+18. Sample database records.
+19. Basic read-only APIs.
+20. Frontend, backend and database connectivity verification.
+
+Do not implement during Phase 1:
+
+- Production authentication and authorization.
+- Actual Google OAuth authentication.
+- OTP generation and email delivery.
+- JWT authentication.
+- Real job application submission.
+- Actual recruitment workflow mutations.
+- Resume uploads to AWS S3.
+- Live HR-candidate messaging.
+- AI-based interview assistance.
+- Real-time notifications.
+- Redis infrastructure.
+- Automated resume screening.
+- Offer letter generation.
+- Production deployment.
+
+Design the frontend interfaces for these features using demonstration data.
+
+Clearly distinguish demonstration functionality from actual implemented functionality.
+
+Do not falsely display successful application submissions, authentication, file uploads or messages when the corresponding backend functionality does not exist.
+
+---
+
+## 5. Visual identity and design system
+
+Create a consistent premium light-themed visual identity.
+
+### Mandatory brand colors
+
+Primary colors:
+
+- Kelly Green: #1E9E05
+- Forest Green: #115D02
+
+Secondary colors:
+
+- Saffron Gold: #F5C742
+- Ochre Gold: #C67E0D
+
+Neutral color:
+
+- Pure White: #FFFFFF
+
+Additional supporting neutral colors may include:
+
+- Soft green-tinted backgrounds.
+- Off-white surfaces.
+- Light neutral borders.
+- Dark charcoal text.
+- Muted gray secondary text.
+
+Define all design tokens centrally using CSS custom properties and Tailwind CSS theme configuration.
+
+Do not hardcode brand colors repeatedly throughout individual components.
+
+Use Forest Green for primary actions requiring strong contrast. Use Kelly Green for brand accents, illustrations, highlights and suitable interactive elements.
+
+Use Saffron Gold and Ochre Gold sparingly for secondary accents, decorative highlights and meaningful visual emphasis.
+
+Maintain accessible text contrast. Do not assume that white text on Kelly Green or gold backgrounds automatically satisfies accessibility requirements.
+
+### Typography
+
+Use a modern and professional typography system.
+
+Suggested font combination:
+
+- Manrope or Plus Jakarta Sans for headings.
+- Inter for body content and dashboard interfaces.
+
+Use a consistent typographic scale for:
+
+- Hero headings.
+- Section headings.
+- Card titles.
+- Body text.
+- Labels.
+- Captions.
+- Dashboard statistics.
+
+### Design characteristics
+
+The website must be:
+
+- Premium.
+- Innovative.
+- Modern.
+- Professional.
+- Visually distinctive.
+- Spacious.
+- Easy to navigate.
+- Consistent across pages.
+- Suitable for a technology company.
+
+Use:
+
+- Bento Grid layouts.
+- Asymmetric compositions where appropriate.
+- High-quality imagery.
+- Strong typography.
+- Consistent rounded corners.
+- Subtle shadows.
+- Thin borders.
+- Purposeful whitespace.
+- Carefully controlled green and gold accents.
+- Custom micro-interactions.
+- Responsive card layouts.
+
+Avoid:
+
+- Generic AI-generated SaaS templates.
+- Copying LinkedIn or Naukri layouts.
+- Excessive gradients.
+- Excessive glassmorphism.
+- Excessive rounded containers.
+- Unnecessary decorative elements.
+- Overcrowded dashboards.
+- Excessive animation.
+- Repetitive layouts across all pages.
+
+Use Bento Grid as a design language, not as a requirement to place every section inside a card.
+
+---
+
+## 6. Animated launch screen
+
+Create a branded launch screen that appears on the first visit during a browser session.
+
+The launch screen must include:
+
+- GrowthNest logo or temporary wordmark.
+- Animated typography.
+- Green and gold brand accents.
+- Smooth transition into the careers landing page.
+
+Use GSAP timelines for the animation sequence.
+
+Suggested animation sequence:
+
+1. Display a clean white background.
+2. Reveal the temporary company logo.
+3. Animate the GrowthNest typography.
+4. Reveal a short careers-related tagline.
+5. Transition smoothly into the landing page.
+
+Keep the launch screen approximately 1.5–2 seconds.
+
+Use sessionStorage to prevent the launch animation from replaying during every route change or page refresh within the same session.
+
+Provide a skip option and respect the prefers-reduced-motion browser setting.
+
+Do not create an artificial loading delay that unnecessarily blocks access to the website.
+
+---
+
+## 7. Public website navigation
+
+Create a responsive top navigation bar for public pages.
+
+Suggested navigation items:
+
+- Home
+- Explore Jobs
+- Life at GrowthNest
+- Hiring Process
+- About Us
+- Sign In
+
+Include a prominent Explore Opportunities or Find Your Role action.
+
+The navigation bar should:
+
+- Have a clean brand presentation.
+- Support desktop and mobile layouts.
+- Include active route indicators.
+- Use a responsive mobile navigation menu.
+- Provide smooth hover and focus states.
+- Remain accessible using keyboard navigation.
+
+Do not require authentication to explore public job listings or job details.
+
+---
+
+## 8. Public careers landing page
+
+The landing page is the most important frontend design deliverable.
+
+Do not create a generic job portal homepage.
+
+Design an immersive corporate careers experience that communicates opportunity, innovation, professional growth and company culture.
+
+### Hero section
+
+Create a visually distinctive hero section using a premium asymmetric Bento Grid composition.
+
+Include:
+
+- Strong careers-related headline.
+- Short supporting description.
+- Explore Opportunities button.
+- Discover Our Culture button.
+- High-quality technology or workplace imagery.
+- Supporting visual elements representing growth and innovation.
+
+Suggested headline:
+
+"Your future grows here."
+
+This headline must remain configurable.
+
+Use GSAP for subtle entrance animations.
+
+### Explore opportunities section
+
+Display major job categories using interactive cards.
+
+Example categories:
+
+- Software Engineering
+- Frontend Development
+- Backend Development
+- Full-Stack Development
+- UI/UX Design
+- Data and AI
+- Cloud and DevOps
+- Quality Assurance
+- Internships
+
+Use realistic demonstration content rather than claiming that these are actual GrowthNest vacancies.
+
+### Featured jobs section
+
+Display selected job opportunities using premium interactive job cards.
+
+Include:
+
+- Job title.
+- Department.
+- Location.
+- Employment type.
+- Experience level.
+- Short description.
+- View Details action.
+
+### Company culture section
+
+Use an editorial Bento Grid layout containing:
+
+- Workplace imagery.
+- Team collaboration.
+- Innovation.
+- Learning and development.
+- Employee growth.
+- Work environment.
+
+### Interactive recruitment journey
+
+Create a visually engaging section explaining the recruitment process:
+
+- Discover opportunities.
+- Submit an application.
+- Application review.
+- Shortlisting.
+- Interview.
+- Final decision.
+- Onboarding.
+
+Use a horizontal or vertical interactive timeline depending on screen size.
+
+### Opportunities by experience
+
+Provide dedicated sections for:
+
+- Freshers.
+- Experienced professionals.
+- Interns.
+
+### Final call-to-action
+
+Create a visually strong closing section encouraging visitors to explore available roles.
+
+### Footer
+
+Include:
+
+- Company branding.
+- Careers navigation.
+- Contact information placeholders.
+- Social media placeholders.
+- Privacy policy.
+- Terms of use.
+- Copyright information.
+
+---
+
+## 9. Explore jobs page
+
+Create an innovative job discovery experience using an interactive responsive grid.
+
+Do not replicate LinkedIn or Naukri job-listing layouts.
+
+Include:
+
+- Search input.
+- Department filters.
+- Experience-level filters.
+- Employment-type filters.
+- Location filters.
+- Work-mode filters.
+- Sorting options.
+- Available job count.
+- Clear filters action.
+
+Each job card should display:
+
+- Job title.
+- Department.
+- Location.
+- Experience requirement.
+- Employment type.
+- Work mode.
+- Short description.
+- Required skill tags.
+- Posting date.
+- Save job action.
+- Expand details action.
+
+When a candidate selects a job card, display expandable job information without immediately forcing navigation away from the listing page.
+
+Use an expandable card, detail panel or accessible drawer depending on the screen size.
+
+Also provide a dedicated job details route for complete information and shareable links.
+
+Implement actual frontend search, filtering and sorting using sample data or read-only API data.
+
+Include loading, empty, error and no-results states.
+
+---
+
+## 10. Job details page
+
+Design a complete job details page containing:
+
+- Job title.
+- Department.
+- Location.
+- Employment type.
+- Work mode.
+- Experience requirement.
+- Job overview.
+- Roles and responsibilities.
+- Required qualifications.
+- Preferred qualifications.
+- Required skills.
+- Application deadline where applicable.
+- Related opportunities.
+- Apply Now button.
+- Save job action.
+
+Use a sticky application summary on larger screens where appropriate.
+
+When an unauthenticated visitor selects Apply Now, navigate to the login interface while preserving the intended job route.
+
+During Phase 1, this behavior may use a clearly identified demonstration authentication state.
+
+---
+
+## 11. Authentication interfaces
+
+Create premium light-themed authentication pages for:
+
+- Login.
+- Registration.
+- OTP verification.
+- Forgot password.
+- Reset password.
+
+Design support for:
+
+- Email and password.
+- Google sign-in.
+- Email OTP verification.
+
+Include:
+
+- Password visibility toggle.
+- Input validation.
+- Password strength feedback.
+- OTP input fields.
+- Resend OTP interface.
+- Loading states.
+- Error states.
+- Accessible form labels.
+- Responsive layouts.
+
+Do not implement real authentication, Google OAuth or OTP delivery during Phase 1.
+
+Provide a clearly labeled development-only demo role selector to preview Candidate, HR and Admin interfaces.
+
+The demo role selector must not be represented as production authentication.
+
+Do not allow ordinary users to register themselves as HR or Admin.
+
+---
+
+## 12. Candidate portal
+
+Create a separate dashboard layout for candidates.
+
+Use a responsive sidebar with:
+
+- Dashboard
+- Explore Jobs
+- My Applications
+- Saved Jobs
+- Messages
+- Notifications
+- Interview Preparation
+- My Profile
+- Sign Out
+
+On mobile devices, convert the sidebar into an accessible navigation drawer or suitable compact navigation.
+
+### Candidate dashboard
+
+Design a premium Bento Grid dashboard containing:
+
+- Personalized welcome section.
+- Profile completion indicator.
+- Total applications.
+- Active applications.
+- Upcoming interviews.
+- Saved jobs.
+- Recent activity.
+- Recommended opportunities.
+- Recruitment journey preview.
+
+### Candidate profile
+
+Include:
+
+- Personal information.
+- Contact information.
+- Education.
+- Work experience.
+- Skills.
+- Resume.
+- Portfolio links.
+- GitHub and LinkedIn profile links.
+- Profile completion status.
+
+Use frontend form state and demonstration records.
+
+### Single-page job application form
+
+Create one complete application page instead of a multi-step wizard.
+
+Organize the form into clearly separated sections:
+
+- Personal information.
+- Contact details.
+- Educational qualifications.
+- Professional experience.
+- Skills.
+- Resume upload interface.
+- Portfolio links.
+- Additional information.
+- Declaration and consent.
+
+Include frontend validation and file selection previews.
+
+Do not upload files to AWS S3 or submit actual applications during Phase 1.
+
+Clearly indicate that the form is a demonstration until the backend submission logic is implemented.
+
+### My applications
+
+Display:
+
+- Applied job.
+- Application reference.
+- Applied date.
+- Current status.
+- Latest update.
+- View Details action.
+
+Support frontend filtering by application status.
+
+### Application details and recruitment timeline
+
+Create a visual recruitment timeline displaying stages such as:
+
+- Application submitted.
+- Under review.
+- Shortlisted.
+- Interview scheduled.
+- Interview completed.
+- Selected or rejected.
+
+Use distinct completed, active, pending and terminal states.
+
+Display relevant timestamps and demonstration updates.
+
+Do not present rejection as a mandatory sequential stage after selection.
+
+### Saved jobs
+
+Display saved opportunities with:
+
+- Job cards.
+- Remove action.
+- View Details action.
+- Apply action.
+- Empty state.
+
+### Messages
+
+Design a modern messaging interface containing:
+
+- Conversation list.
+- Search conversations.
+- Chat header.
+- Message bubbles.
+- Timestamps.
+- Message input.
+- Attachment interface.
+- Unread indicators.
+
+Use demonstration conversations only.
+
+Do not establish real-time messaging.
+
+### Notifications
+
+Design a notification center containing:
+
+- Application updates.
+- Interview notifications.
+- New job notifications.
+- Read and unread states.
+- Notification categories.
+- Empty state.
+
+### Interview preparation assistant
+
+Create a future-ready interface containing:
+
+- Selected job role.
+- Interview preparation topics.
+- Example questions.
+- Preparation progress.
+- Practice session interface.
+- Interview tips.
+- Assistant conversation interface.
+
+Use static sample content.
+
+Do not integrate an AI API or falsely claim that the assistant provides AI-generated responses.
+
+---
+
+## 13. HR portal
+
+Create a dedicated professional HR dashboard with sidebar navigation.
+
+The HR interface must prioritize information density, efficiency and readability rather than decorative marketing animations.
+
+### HR dashboard
+
+Include:
+
+- Total active jobs.
+- Total applications.
+- Applications under review.
+- Shortlisted candidates.
+- Scheduled interviews.
+- Selected candidates.
+- Recruitment trends.
+- Recent applications.
+- Upcoming interviews.
+
+Use Recharts for appropriate demonstration charts.
+
+### Job management
+
+Create a professional table containing:
+
+- Job title.
+- Department.
+- Employment type.
+- Posting date.
+- Number of applications.
+- Job status.
+- Available actions.
+
+Include search, filtering, sorting and pagination interfaces.
+
+### Create and edit job
+
+Create a complete job-posting form containing:
+
+- Job title.
+- Department.
+- Location.
+- Work mode.
+- Employment type.
+- Experience level.
+- Job description.
+- Responsibilities.
+- Qualifications.
+- Required skills.
+- Application deadline.
+- Job status.
+
+Use frontend validation and demonstration behavior only.
+
+### Candidate management
+
+Use a table-based candidate management interface.
+
+Include:
+
+- Candidate name.
+- Applied job.
+- Email.
+- Experience.
+- Applied date.
+- Application status.
+- Interview status.
+- Available actions.
+
+Provide:
+
+- Search.
+- Filters.
+- Sorting.
+- Pagination.
+- Row selection.
+- Bulk action interface.
+- Candidate details navigation.
+
+### Candidate application details
+
+Display:
+
+- Candidate information.
+- Education.
+- Experience.
+- Skills.
+- Resume preview interface.
+- Application history.
+- Recruitment timeline.
+- Internal notes interface.
+- Shortlist and reject action interfaces.
+
+Do not implement actual status updates or expose confidential information through public APIs.
+
+### Interview management
+
+Create:
+
+- Interview listing.
+- Calendar or schedule view.
+- Candidate information.
+- Interview date and time.
+- Interview mode.
+- Interview status.
+- Schedule interview form.
+
+Use demonstration data.
+
+### HR messages
+
+Create an HR-oriented messaging interface for future communication with candidates.
+
+Do not implement live communication during Phase 1.
+
+---
+
+## 14. Admin portal
+
+Create a separate administrative dashboard layout.
+
+Include:
+
+### Admin dashboard
+
+- Recruitment overview.
+- HR account statistics.
+- Department statistics.
+- Active job statistics.
+- Recent system activities.
+- Recruitment analytics.
+
+### HR account management
+
+- HR account table.
+- Add HR interface.
+- Edit HR interface.
+- Account status.
+- Role and permission display.
+- Search and filters.
+
+### Department and platform settings
+
+- Department management.
+- Company branding settings.
+- Recruitment stage configuration.
+- Platform information.
+- Notification preference interfaces.
+
+Use demonstration data and non-production interfaces.
+
+---
+
+## 15. Animation requirements
+
+Use GSAP and ScrollTrigger selectively.
+
+Implement:
+
+- Launch screen animation.
+- Hero entrance animation.
+- Text reveal.
+- Staggered Bento Grid card reveal.
+- Image reveal.
+- Scroll-triggered section transitions.
+- Subtle hover animations.
+- Animated recruitment timeline.
+- Appropriate route transitions.
+- Smooth expandable job cards.
+
+Animation must improve the user experience rather than distract from the content.
+
+Avoid:
+
+- Scroll hijacking.
+- Excessive parallax.
+- Continuous unnecessary animations.
+- Animating every dashboard table row.
+- Blocking interactions until animations finish.
+- Layout shifts caused by animations.
+
+Use GSAP context or appropriate React integration to scope animations.
+
+Clean up GSAP timelines, ScrollTrigger instances and event listeners when components unmount.
+
+Ensure animations remain compatible with React StrictMode.
+
+Respect prefers-reduced-motion and prioritize performance on mobile devices.
+
+---
+
+## 16. Reusable component architecture
+
+Do not write the entire frontend inside App.jsx or a small number of oversized files.
+
+Create reusable components for:
+
+- Public navbar.
+- Dashboard sidebar.
+- Footer.
+- Launch screen.
+- Buttons.
+- Input fields.
+- Select fields.
+- Search fields.
+- Modals.
+- Drawers.
+- Dropdown menus.
+- Tooltips.
+- Job cards.
+- Bento Grid cards.
+- Dashboard statistic cards.
+- Status indicators.
+- Recruitment timeline.
+- Data tables.
+- Pagination.
+- Tabs.
+- Notification cards.
+- Message bubbles.
+- File selection interface.
+- Loading skeletons.
+- Empty states.
+- Error states.
+- Toast notifications.
+- Confirmation dialogs.
+
+Keep presentation components separate from API communication and data-processing logic.
+
+Use custom hooks where they provide meaningful reusability.
+
+Do not introduce unnecessary abstractions or global state management libraries.
+
+Use React Context only for shared state that genuinely requires it.
+
+---
+
+## 17. Responsive design requirements
+
+The complete platform must support:
+
+- Mobile phones.
+- Tablets.
+- Laptops.
+- Desktop monitors.
+
+Design layouts that adapt naturally rather than simply shrinking desktop layouts.
+
+Verify representative viewport widths:
+
+- 375px.
+- 390px.
+- 768px.
+- 1024px.
+- 1280px.
+- 1440px.
+
+Requirements:
+
+- No unintended horizontal scrolling.
+- Responsive Bento Grid layouts.
+- Accessible mobile navigation.
+- Responsive forms.
+- Touch-friendly controls.
+- Appropriate font scaling.
+- Responsive images.
+- Usable data tables.
+- Accessible dialogs and drawers.
+
+For complex dashboard tables on mobile, use responsive table containers, prioritized columns or appropriate card representations.
+
+---
+
+## 18. Mandatory project folder structure
+
+Maintain three separate top-level directories:
+
+Frontend, Backend and Database.
+
+Use the following architecture as the baseline.
+
+```text
+GrowthNest-Hiring-Portal/
+│
+├── Frontend/
+│   ├── public/
+│   │   ├── favicon.svg
+│   │   └── images/
+│   ├── src/
+│   │   ├── assets/
+│   │   │   ├── images/
+│   │   │   ├── icons/
+│   │   │   └── fonts/
+│   │   ├── animations/
+│   │   │   ├── launchAnimation.js
+│   │   │   ├── scrollAnimations.js
+│   │   │   └── pageTransitions.js
+│   │   ├── components/
+│   │   │   ├── common/
+│   │   │   ├── navigation/
+│   │   │   ├── forms/
+│   │   │   ├── jobs/
+│   │   │   ├── dashboard/
+│   │   │   ├── recruitment/
+│   │   │   ├── messaging/
+│   │   │   └── feedback/
+│   │   ├── pages/
+│   │   │   ├── public/
+│   │   │   ├── auth/
+│   │   │   ├── candidate/
+│   │   │   ├── hr/
+│   │   │   └── admin/
+│   │   ├── layouts/
+│   │   │   ├── PublicLayout.jsx
+│   │   │   ├── AuthLayout.jsx
+│   │   │   ├── CandidateLayout.jsx
+│   │   │   ├── HRLayout.jsx
+│   │   │   └── AdminLayout.jsx
+│   │   ├── routes/
+│   │   │   └── AppRoutes.jsx
+│   │   ├── context/
+│   │   ├── hooks/
+│   │   ├── services/
+│   │   │   ├── api.js
+│   │   │   ├── healthService.js
+│   │   │   ├── jobService.js
+│   │   │   └── departmentService.js
+│   │   ├── config/
+│   │   │   ├── brandConfig.js
+│   │   │   └── appConfig.js
+│   │   ├── data/
+│   │   │   └── mock/
+│   │   ├── styles/
+│   │   │   ├── globals.css
+│   │   │   └── theme.css
+│   │   ├── utils/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── .env.example
+│   ├── package.json
+│   ├── vite.config.js
+│   └── README.md
+│
+├── Backend/
+│   ├── app/
+│   │   ├── __init__.py
+│   │   ├── extensions.py
+│   │   ├── routes/
+│   │   │   ├── health_routes.py
+│   │   │   ├── job_routes.py
+│   │   │   └── department_routes.py
+│   │   ├── controllers/
+│   │   ├── services/
+│   │   │   ├── job_service.py
+│   │   │   ├── department_service.py
+│   │   │   └── storage_service.py
+│   │   ├── models/
+│   │   │   ├── __init__.py
+│   │   │   ├── user.py
+│   │   │   ├── department.py
+│   │   │   ├── job.py
+│   │   │   ├── candidate_profile.py
+│   │   │   ├── application.py
+│   │   │   └── other_model_files.py
+│   │   ├── repositories/
+│   │   │   ├── job_repository.py
+│   │   │   └── department_repository.py
+│   │   ├── middleware/
+│   │   └── utils/
+│   ├── config.py
+│   ├── run.py
+│   ├── requirements.txt
+│   ├── .env.example
+│   └── README.md
+│
+├── Database/
+│   ├── schema/
+│   │   ├── 00_create_database.sql
+│   │   ├── 01_roles.sql
+│   │   ├── 02_users.sql
+│   │   ├── 03_departments.sql
+│   │   ├── 04_candidate_profiles.sql
+│   │   ├── 05_candidate_education.sql
+│   │   ├── 06_candidate_experience.sql
+│   │   ├── 07_skills.sql
+│   │   ├── 08_candidate_skills.sql
+│   │   ├── 09_jobs.sql
+│   │   ├── 10_job_skills.sql
+│   │   ├── 11_resumes.sql
+│   │   ├── 12_applications.sql
+│   │   ├── 13_application_status_history.sql
+│   │   ├── 14_saved_jobs.sql
+│   │   ├── 15_interviews.sql
+│   │   ├── 16_notifications.sql
+│   │   ├── 17_conversations.sql
+│   │   ├── 18_conversation_participants.sql
+│   │   └── 19_messages.sql
+│   ├── seeds/
+│   │   ├── 01_seed_roles.sql
+│   │   ├── 02_seed_departments.sql
+│   │   ├── 03_seed_skills.sql
+│   │   ├── 04_seed_jobs.sql
+│   │   └── 05_seed_job_skills.sql
+│   ├── queries/
+│   │   ├── users_queries.sql
+│   │   ├── departments_queries.sql
+│   │   ├── jobs_queries.sql
+│   │   ├── applications_queries.sql
+│   │   └── separate_remaining_table_queries.sql
+│   ├── migrations/
+│   └── README.md
+│
+├── .gitignore
+└── README.md
+```
+
+The filenames other_model_files.py and separate_remaining_table_queries.sql are illustrative placeholders, not actual files to generate.
+
+Create an individual SQLAlchemy model file and a separate SQL query file for every relevant table.
+
+Do not combine unrelated models or all database queries into a single file.
+
+Do not create unnecessary empty architectural layers merely to satisfy the directory tree. Create files with meaningful responsibilities.
+
+---
+
+## 19. Database design requirements
+
+Create a normalized MySQL relational database named:
+
+```sql
+growthnest_hiring
+```
+
+Include the following tables:
+
+- roles
+- users
+- departments
+- candidate_profiles
+- candidate_education
+- candidate_experience
+- skills
+- candidate_skills
+- jobs
+- job_skills
+- resumes
+- applications
+- application_status_history
+- saved_jobs
+- interviews
+- notifications
+- conversations
+- conversation_participants
+- messages
+
+Use appropriate:
+
+- Primary keys.
+- Foreign keys.
+- Unique constraints.
+- NOT NULL constraints.
+- Default values.
+- Indexes.
+- Created and updated timestamps.
+- Referential integrity rules.
+
+Prevent duplicate applications for the same candidate and job through a suitable database constraint.
+
+Prevent duplicate saved jobs and duplicate skill associations.
+
+Design application status history separately from the current application status.
+
+Store password hashes rather than plain-text passwords when authentication is implemented later.
+
+Store S3 object keys and file metadata rather than binary files.
+
+Use UTC timestamps and utf8mb4 character encoding.
+
+Use a consistent naming convention across SQL schema files and SQLAlchemy models.
+
+Create one SQL schema file per table.
+
+Create one SQL reference query file per table.
+
+Create separate seed files for relevant demonstration records.
+
+Keep SQLAlchemy models synchronized with the SQL schema.
+
+Treat the SQL schema files as the initial database creation source. Do not silently create conflicting tables using db.create_all().
+
+Document the exact execution order of SQL files in Database/README.md.
+
+Ensure all scripts can be executed using MySQL Workbench.
+
+Future-feature tables may be defined structurally, but their corresponding business logic must not be implemented during Phase 1.
+
+---
+
+## 20. Backend foundation
+
+Create a modular Flask backend using the application factory pattern.
+
+Initialize:
+
+- Flask.
+- Flask-CORS.
+- Flask-SQLAlchemy.
+- Environment-based configuration.
+- Blueprint registration.
+- JSON error handling.
+
+Use the following development addresses:
+
+- Frontend: http://localhost:5173
+- Backend: http://localhost:5000
+- MySQL: localhost:3306
+
+Allow the frontend origin through Flask-CORS using configurable environment variables.
+
+Do not use unrestricted CORS origins unnecessarily.
+
+Configure MySQL connection pooling and appropriate connection handling.
+
+Keep database access separate from route definitions.
+
+Use SQLAlchemy ORM for backend database operations.
+
+Do not duplicate ORM operations with unnecessary raw SQL execution.
+
+The separate SQL query files are for database inspection, development and reference purposes.
+
+Do not expose sensitive database credentials, private candidate information or internal errors through public API responses.
+
+---
+
+## 21. Required Phase 1 APIs
+
+Implement only the APIs needed to verify the technical foundation and display public data.
+
+### GET /api/health
+
+Verify that the Flask backend is running.
+
+### GET /api/health/database
+
+Verify the MySQL database connection using a lightweight database query.
+
+Return a safe success or failure response without exposing credentials or detailed connection strings.
+
+### GET /api/departments
+
+Return available public departments from MySQL.
+
+### GET /api/jobs
+
+Return published demonstration job records from MySQL.
+
+Support basic pagination and appropriate public filtering where practical.
+
+### GET /api/jobs/:id
+
+Return the public details of a specific published job.
+
+Do not expose unpublished jobs.
+
+Use consistent JSON response structures and appropriate HTTP status codes.
+
+Handle invalid IDs, missing records, unavailable databases and unexpected errors.
+
+Do not implement candidate, HR or Admin write APIs during Phase 1.
+
+---
+
+## 22. Frontend and backend connection
+
+Create a centralized Axios instance inside:
+
+```text
+Frontend/src/services/api.js
+```
+
+Use an environment variable:
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+Configure:
+
+- Base URL.
+- Request timeout.
+- Consistent error handling.
+
+Keep API requests inside dedicated service files.
+
+Do not scatter hardcoded backend URLs throughout React components.
+
+Verify that:
+
+1. React can communicate with Flask.
+2. Flask-CORS permits the configured frontend origin.
+3. Flask can connect to MySQL.
+4. Flask can retrieve published jobs.
+5. React can render job records returned by Flask.
+
+Include an optional development-only connection status interface for checking frontend, backend and database connectivity.
+
+Do not display technical connection indicators on the production-style public landing page.
+
+---
+
+## 23. Hybrid data strategy
+
+Use a combination of real database data and demonstration data.
+
+Use actual Flask and MySQL data for:
+
+- Public job listings.
+- Public job details.
+- Departments.
+- Connection health checks.
+
+Use frontend mock data for:
+
+- Candidate dashboards.
+- Candidate applications.
+- Recruitment timelines.
+- HR dashboard statistics.
+- Admin dashboard statistics.
+- Messages.
+- Notifications.
+- Interview schedules.
+- Interview preparation assistant.
+
+Organize mock data into separate domain-specific files.
+
+Do not place all mock records inside App.jsx or individual page components.
+
+Use an explicit development configuration to control mock-data mode.
+
+If the backend is unavailable, display an appropriate error state.
+
+Do not silently substitute mock data while claiming the information was retrieved from MySQL.
+
+---
+
+## 24. Environment configuration
+
+Create Frontend/.env.example containing:
+
+```env
+VITE_API_URL=http://localhost:5000/api
+VITE_ENABLE_DEMO_MODE=true
+```
+
+Create Backend/.env.example containing:
+
+```env
+FLASK_ENV=development
+FLASK_DEBUG=1
+SECRET_KEY=replace_with_local_secret
+
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=your_mysql_password
+DB_NAME=growthnest_hiring
+
+FRONTEND_ORIGIN=http://localhost:5173
+
+AWS_REGION=
+AWS_S3_BUCKET=
+AWS_ACCESS_KEY_ID=
+AWS_SECRET_ACCESS_KEY=
+```
+
+Use environment variables securely.
+
+Do not commit actual .env files.
+
+Do not expose AWS credentials through Vite environment variables.
+
+Use Flask configuration explicitly rather than relying on deprecated FLASK_ENV behavior.
+
+Do not require AWS configuration for Phase 1 startup.
+
+Document all required and optional environment variables.
+
+---
+
+## 25. Accessibility and performance
+
+Implement:
+
+- Semantic HTML.
+- Keyboard navigation.
+- Visible focus indicators.
+- Accessible labels.
+- Appropriate ARIA attributes.
+- Accessible dialogs.
+- Meaningful image alternative text.
+- Sufficient color contrast.
+- Reduced-motion support.
+- Optimized image loading.
+- Lazy loading for appropriate images and routes.
+- Consistent loading and error states.
+
+Avoid unnecessary re-renders and large animation bundles.
+
+Use optimized local image assets for demonstration purposes.
+
+Do not depend on random external image URLs that may break.
+
+Do not use copyrighted company imagery without appropriate permission or licensing.
+
+Ensure the website remains usable even when animations are disabled.
+
+---
+
+## 26. Development execution order
+
+Follow this sequence:
+
+### Step 1 — Project initialization
+
+Create the three main directories and initialize React, Vite, Tailwind CSS and Flask.
+
+### Step 2 — Design system
+
+Implement brand tokens, typography, spacing, reusable components and responsive layout foundations.
+
+### Step 3 — Public frontend
+
+Build the launch screen, landing page, public navigation, job discovery, job details and company information pages.
+
+Prioritize exceptional visual quality during this step.
+
+### Step 4 — Authentication interfaces
+
+Build all authentication layouts and development-only demo role navigation.
+
+### Step 5 — Candidate portal
+
+Build the candidate dashboard and all candidate-related page layouts.
+
+### Step 6 — HR portal
+
+Build HR dashboards, tables, forms and candidate management interfaces.
+
+### Step 7 — Admin portal
+
+Build administrative dashboards and management interfaces.
+
+### Step 8 — Database foundation
+
+Create the separate SQL schema files, SQLAlchemy models, seed records and database documentation.
+
+### Step 9 — Flask foundation
+
+Configure Flask, CORS, SQLAlchemy, environment settings and required read-only APIs.
+
+### Step 10 — Integration
+
+Connect React to Flask and Flask to MySQL.
+
+Replace mock job and department data with actual API data when database integration is available.
+
+### Step 11 — Verification
+
+Test responsive layouts, navigation, frontend interactions, animations, API connectivity and database retrieval.
+
+### Step 12 — Stop at the Phase 1 boundary
+
+Do not proceed into production authentication, recruitment mutations, real-time communication or AI features without approval.
+
+---
+
+## 27. Testing and acceptance criteria
+
+Phase 1 is complete only when:
+
+- The frontend starts successfully using npm run dev.
+- The frontend production build succeeds using npm run build.
+- The Flask backend starts successfully.
+- Database setup instructions work with MySQL Workbench.
+- Flask can establish a MySQL connection.
+- Public job and department APIs return database records.
+- React can display the returned data.
+- All required frontend routes are accessible.
+- Candidate, HR and Admin layouts are visually distinct and consistent.
+- Demo functionality is clearly distinguished from actual functionality.
+- Public pages work without authentication.
+- Responsive layouts are usable across specified viewport widths.
+- GSAP animations do not interfere with navigation.
+- Browser console contains no unresolved application errors.
+- Loading, empty and error states are implemented.
+- SQL files and SQLAlchemy models are consistent.
+- No actual secrets are committed.
+- No unfinished backend functionality is falsely represented as working.
+
+If MySQL, AWS credentials or another external dependency is unavailable in the development environment, report the limitation clearly.
+
+Do not claim that an integration was successfully tested unless it was actually tested.
+
+---
+
+## 28. Final deliverables
+
+Provide:
+
+1. Complete Frontend source code.
+2. Complete Phase 1 Backend source code.
+3. Separate Database directory.
+4. Individual SQL table schema files.
+5. Individual SQLAlchemy model files.
+6. Separate SQL reference query files.
+7. Demonstration seed records.
+8. Environment configuration examples.
+9. Complete frontend page layouts.
+10. Reusable design components.
+11. Project folder structure.
+12. Installation and execution documentation.
+13. Implemented feature summary.
+14. Deferred feature summary.
+15. Testing results and known limitations.
+
+The README must explain:
+
+- Prerequisites.
+- Frontend installation.
+- Python virtual environment setup.
+- Backend dependency installation.
+- MySQL database initialization using Workbench.
+- Environment configuration.
+- How to start the frontend and backend.
+- How to verify API connectivity.
+- How to preview Candidate, HR and Admin interfaces.
+- How to modify the temporary platform name and brand configuration.
+
+---
+
+## 29. Final development instructions
+
+Do not deliver only a project plan, explanation, wireframe or sample code snippets.
+
+Generate the actual organized project files and working Phase 1 implementation.
+
+Prioritize visual quality, frontend usability, maintainability and consistency.
+
+Do not introduce unrelated technologies or additional business requirements without justification.
+
+Make reasonable, reversible design decisions where requirements are unspecified, and document those decisions.
+
+Do not copy an existing recruitment platform.
+
+Build GrowthNest as a distinctive corporate careers experience with a professional recruitment management interface.
+
+The final result should look like a real company-owned hiring platform rather than a generic academic project.
+
+Stop after completing Phase 1 and present the implementation for UI/UX review before proceeding with advanced backend functionality.

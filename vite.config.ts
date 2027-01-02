@@ -5,6 +5,8 @@ import path from 'path';
 import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
+  const __dirname = import.meta.dirname;
+  
   return {
     plugins: [
       react(),

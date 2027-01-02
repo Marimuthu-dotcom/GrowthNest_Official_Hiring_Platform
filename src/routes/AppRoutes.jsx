@@ -71,7 +71,7 @@ export function AppRoutes() {
 
   const candidateNav = [
     { to: '/candidate', label: 'Dashboard', icon: LayoutDashboard, end: true },
-    { to: '/jobs', label: 'Explore Jobs', icon: Briefcase },
+    { to: '/candidate/jobs', label: 'Explore Jobs', icon: Briefcase },
     { to: '/candidate/applications', label: 'My Applications', icon: FileText },
     { to: '/candidate/saved', label: 'Saved Jobs', icon: Bookmark, count: savedJobIds.length },
     { to: '/candidate/messages', label: 'Messages', icon: MessageSquare, count: 1 },
@@ -101,8 +101,9 @@ export function AppRoutes() {
         {/* Public Routes */}
         <Route element={<PublicLayout />}>
           <Route index element={<LandingPage />} />
-          <Route path="/jobs" element={<ExploreJobsPage />} />
-          <Route path="/jobs/:id" element={<JobDetailsPage />} />
+          <Route path="/jobs" element={<ExploreJobsPage />}>
+           <Route path="/jobs/:id" element={<JobDetailsPage />} />
+          </Route>
           <Route path="/culture" element={<CulturePage />} />
           <Route path="/process" element={<ProcessPage />} />
           <Route path="/about" element={<AboutPage />} />
@@ -133,6 +134,8 @@ export function AppRoutes() {
           <Route index element={<CandidateDashboard />} />
           <Route path="applications" element={<CandidateApplications />} />
           <Route path="applications/:appId" element={<ApplicationDetailsPage />} />
+          <Route path="jobs" element={<ExploreJobsPage />} />
+          <Route path="jobs/:id" element={<JobDetailsPage />} />
           <Route path="apply/:jobId" element={<SinglePageApplicationForm />} />
           <Route path="saved" element={<SavedJobsPage />} />
           <Route path="messages" element={<MessagesPage mode="candidate" />} />

@@ -5,7 +5,7 @@ import BrandMark from '../common/BrandMark';
 export function Footer() {
   return (
     <footer className="bg-surface border-t border-border-hairline">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 py-14">
+      <div className="w-full mx-auto px-5 sm:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           {/* Brand Column */}
           <div className="md:col-span-4 space-y-4">

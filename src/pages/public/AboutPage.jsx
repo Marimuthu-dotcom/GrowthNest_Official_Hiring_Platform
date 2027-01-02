@@ -5,7 +5,7 @@ import DemoNotice from '../../components/feedback/DemoNotice';
 export function AboutPage() {
   return (
     <div className="bg-canvas py-14 lg:py-20">
-      <div className="max-w-5xl mx-auto px-5 sm:px-8 space-y-12">
+      <div className="w-full mx-auto px-5 sm:px-8 space-y-12">
         <div className="max-w-2xl">
           <p className="text-sm font-medium text-brand-forest mb-3">About {brandConfig.companyName}</p>
           <h1 className="text-3xl sm:text-5xl font-bold text-ink tracking-tight mb-4">

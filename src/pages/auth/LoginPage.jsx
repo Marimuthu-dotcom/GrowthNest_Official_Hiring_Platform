@@ -5,6 +5,7 @@ import { InputField } from '../../components/forms/FormField';
 import Button from '../../components/common/Button';
 import DemoNotice from '../../components/feedback/DemoNotice';
 import { useApp } from '../../context/AppContext';
+import { GoogleLogin } from '@react-oauth/google';
 
 export function LoginPage() {
   const navigate = useNavigate();
@@ -93,16 +94,25 @@ export function LoginPage() {
           {submitting ? 'Validating form...' : 'Sign In (UI Preview)'}
         </Button>
 
-        <Button
-          type="button"
-          variant="secondary"
-          className="w-full"
-          onClick={() =>
-            notify('Google OAuth integration is deferred to Phase 2 and not active in this preview.', 'info')
-          }
-        >
-          Continue with Google (Phase 2)
-        </Button>
+        <div className="flex justify-center">
+        <GoogleLogin
+          onSuccess={(credentialResponse) => 
+          {
+            console.log('Google credential JWT:', credentialResponse.credential);
+            setDemoRole('candidate');
+            notify('Signed in with Google successfully!', 'info');
+            navigate('/candidate');
+          }}
+          onError={() => {
+            notify('Google Sign-In failed. Please try again.', 'warning');
+          }}
+          theme="outline"
+          size="large"
+          text="signin_with"
+          shape="rectangular"
+          width="100%"
+        />
+      </div>
       </form>
 
       <div className="pt-5 border-t border-border-hairline space-y-3">

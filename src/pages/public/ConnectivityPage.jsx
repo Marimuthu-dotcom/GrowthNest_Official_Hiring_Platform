@@ -69,7 +69,7 @@ export function ConnectivityPage() {
 
   return (
     <div className="bg-surface min-h-[75vh] py-14">
-      <div className="max-w-4xl mx-auto px-5 sm:px-8 space-y-8">
+      <div className="w-full mx-auto px-5 sm:px-8 space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <p className="text-xs font-semibold text-brand-forest mb-2">Development Diagnostic</p>
